@@ -1,54 +1,51 @@
+# Aisha Amirkyzy — Data Science & AI Portfolio
 
-# Aisha Amirkyzy - Data Science & AI Portfolio
-
-Hello! I am a senior undergraduate Data Science student at SDU University, Founder & Lead of the SDU Data Community (230+ members), and an applied ML researcher.
+Hello! I am a senior Data Science student at SDU University, Founder & Lead of the SDU Data Community (230+ members), and an applied machine learning researcher. I enjoy turning messy real-world data into clear analytical insights, predictive models, and practical tools. My main interests lie in data analytics, statistical modeling, and applied AI for decision-making.
 
 - **GitHub:** [github.com/aisha-collab](https://github.com/aisha-collab)
 - **LinkedIn:** [linkedin.com/in/aisha-amirkizy](https://linkedin.com/in/aisha-amirkizy)
 - **Email:** amirkyzyaisha@gmail.com
 
 ## Core Skills
-* **Programming & Tech Stack:** Python (Pandas, NumPy, Scikit-learn, PyTorch), SQL, FastAPI, Docker, Git/GitHub.
-* **Data Science & AI:** Machine Learning, Logistic Regression, Deep Learning (RNN/LSTM), NLP, Data Scraping.
-* **Analytics & Visualization:** Streamlit, Google Looker Studio, Exploratory Data Analysis (EDA), Data Storytelling.
-* **Project Delivery:** Stakeholder Communication, Requirements Gathering, Agile Task Prioritization.
+* **Programming & Tech Stack:** Python (`pandas`, `NumPy`, `scikit-learn`, `statsmodels`, `PyTorch`), SQL, FastAPI, Docker, Git/GitHub.
+* **Data Science & AI:** Machine Learning, Logistic Regression, Deep Learning (Recurrent Neural Networks / LSTM), Natural Language Processing (text analysis), Data Collection.
+* **Analytics & Visualization:** Streamlit, Google Looker Studio, Exploratory Data Analysis (data exploration), Data Visualization & Storytelling.
+* **Project Delivery:** Stakeholder Communication, Requirements Gathering, Task Prioritization.
 
 ---
 
-## Featured Projects
+## Projects
 
 ### 1. Almaty Parking Monitor (`almaty-parking-monitor`)
-* **Question:** How can we systematically track, monitor, and analyze urban parking availability and spatial distribution across Almaty?
-* **Data:** 212 deduplicated parking locations dynamically scraped from the 2GIS API using spatial geo-grid analysis.
-* **Method:** Developed an automated Python data scraper, processed geographic coordinates using spatial data handling, and integrated automated notification workflows (Twilio WhatsApp alerts).
-* **Main Result:** Successfully deployed a working monitoring system that captures real-time spatial data updates and triggers automated alert pipelines.
-* **What I Learned:** Mastered API data ingestion, working with geospatial data formats, and setting up automated notification triggers.
+* **Question:** How can we systematically track urban parking availability and spatial distribution across Almaty?
+* **Data:** Collected from 2GIS location data using a spatial search grid; one row represents a parking location record (212 deduplicated parking locations; source: [2GIS](https://2gis.kz/)).
+* **Method:** Built a Python data-collection script, processed geographic coordinates across grid cells, and connected automated alert messages via WhatsApp (Twilio).
+* **Main Result:** Created a working monitoring pipeline that gathers spatial parking records and sends automated notifications. A plot of parking counts by district/grid cell with clear titles, axis labels, and location counts summarizes the spatial distribution.
+* **What I Learned:** I learned how to collect external location data reliably, clean duplicate records, and connect data scripts to automated alerts.
 * **Code & Resources:** [View Project on GitHub](https://github.com/aisha-collab/almaty-parking-monitor)
 
----
+### 2. Chicago Food Inspections — Predictive Risk Modeling (SDS 307)
+* **Question:** Can we predict whether a food establishment will pass or fail a health inspection using violation counts, inspection timing, location, and establishment attributes?
+* **Data:** Official *Chicago Food Inspections* dataset from the [Chicago Data Portal](https://data.cityofchicago.org/Health-Human-Services/Food-Inspections/4ijn-s7e5/about_data); one row represents one sanitary inspection event (`16,935` cleaned rows and `13` modeling features after encoding, with `5,081` rows in the test set). Here, **Positive (`y = 1`)** means **Pass** and **Negative (`y = 0`)** means **Fail**.
+* **Method:** Trained a binary logistic regression model (a classification model that estimates probability) with L2 regularization (a penalty that keeps model weights stable and reduces overfitting) in `scikit-learn`, using `StandardScaler` to put features on a comparable scale and a stratified 70/30 train-test split.
+* **Main Result:** At a `0.5` probability threshold, the full model reaches **81.72%** test accuracy (`C = 1`), with total violation count being the strongest predictor of passing odds. On the test set, the model produces `719` false positives (predicting `Pass` when actual is `Fail`) and `210` false negatives (predicting `Fail` when actual is `Pass`), where false positives carry a higher public-health cost. See the confusion matrix (`confusion_matrix.png`) with title and labeled axes in the project folder.
+* **What I Learned:** I saw how class imbalance (`74.60%` pass vs. `25.40%` fail) affects error types and why error costs must be weighed carefully in public-health screening.
+* **Code & Resources:** [View Project Folder & Notebook](./projects/chicago_inspections/)
 
-### 2. Chicago Food Inspections - Predictive Risk Modeling (SDS 307 Core Project)
-* **Question:** Can we accurately predict whether a food establishment will pass or fail a sanitary inspection based on historical violation records and facility features?
-* **Data:** Official *Chicago Food Inspections* dataset from the Chicago Data Portal ($16,935$ cleaned observations; binary Pass/Fail target).
-* **Method:** Built a binary logistic regression pipeline with L2 regularization using Scikit-learn, feature engineering (violation counts, critical flags), and stratified 70/30 train-test splitting with `StandardScaler`.
-* **Main Result:** Achieved an overall test accuracy of **81.72%** at optimal $C=1$, identifying infraction counts as the primary driver reducing passing odds by nearly 79% per standard deviation.
-* **What I Learned:** Understood how class imbalance impacts false positives in regulatory machine learning models and how L2 regularization stabilizes coefficients.
-* **Code & Resources:** [View Project Code in Repository](./projects/chicago_inspections/)
-
----
-
-### 3. Emotion Classification (NLP) - Deep Learning Model (`emotion-classifier-project`)
-* **Question:** How can we accurately classify customer emotions and sentiment from text using recurrent neural network architectures?
-* **Data:** Text-based customer sentiment dataset featuring tokenized sentences mapped to emotion classes.
-* **Method:** Built an end-to-end Natural Language Processing (NLP) pipeline in **PyTorch** utilizing text tokenization, vectorization, and deep learning **LSTM/RNN** architectures.
-* **Main Result:** Successfully trained and evaluated a recurrent neural network model capable of capturing sequential dependencies in text to classify emotional intent.
-* **What I Learned:** Gained deep practical experience in tensor operations, handling text embeddings, and training recurrent neural networks (RNN/LSTM) in PyTorch for classification tasks.
+### 3. Emotion Classification — Deep Learning Model (`emotion-classifier-project`)
+* **Question:** How can we classify emotions from short text messages using a neural network that reads words in sequence?
+* **Data:** Labeled text dataset where each row is a text message/sentence paired with an emotion label and text features (see project repository for dataset details and links).
+* **Method:** Built a text classification pipeline in `PyTorch` using tokenization (splitting text into tokens/words), numerical encoding, and a Recurrent Neural Network / Long Short-Term Memory (LSTM) architecture designed for word sequences.
+* **Main Result:** Trained and evaluated a sequence neural network that predicts emotion categories from text inputs. A summary chart of model accuracy/loss or emotion class predictions with a title, axis labels, and units illustrates model performance.
+* **What I Learned:** I practiced preparing text data for neural networks and training sequence models (`RNN`/`LSTM`) in `PyTorch`.
 * **Code & Resources:** [View Project on GitHub](https://github.com/aisha-collab/emotion-classifier-project)
 
 ---
 
-## Professional Experience & Achievements
-* **SDU Data Community (2024 - Present):** Founder & Lead. Built a 230+ member student community from scratch, onboarding 20 industry mentors.
-* **SDU AI Lab (2025 - Present):** AI / ML Researcher. Owned full ML delivery pipelines and shipped REST APIs using FastAPI and Docker.
-* **Freedom Course Scholar (2025 - 2026):** Sponsored by Freedom Holding Corp.; built analytics dashboards and presented at Freedom Demo Day 2026.
-* **Hackathon Achievement:** 2nd Place at the Freedom Ecosystem Challenge Hackathon 2026.
+## Experience, Certifications & Achievements
+* **SDU Data Community (2024 – Present):** Founder & Lead; grew the student community to 230+ members and onboarded 20 mentors.
+* **SDU AI Lab (2025 – Present):** AI / ML Researcher; built machine learning pipelines and services using FastAPI and Docker.
+* **Freedom Course Scholar (2025 – 2026):** Sponsored by Freedom Holding Corp.; created analytics dashboards and presented at Freedom Demo Day 2026.
+* **Certifications:** Completed online courses/specializations in predictive analytics, optimization methods, SQL performance tuning, and programming (listed on CV/LinkedIn).
+* **Hackathon Achievement:** 2nd Place, Freedom Ecosystem Challenge Hackathon 2026.
+```[cite: 2, 3, 4]
